@@ -3,6 +3,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from enum import Enum
+from typing import ClassVar
 
 from ulid import ULID
 
@@ -19,7 +20,8 @@ class EventStatus(Enum):
 class DomainEvent:
     """Объект outbox события доменного уровня."""
 
-    aggregate_type: str
     aggregate_id: ULID
-    event_type: str
     payload: Mapping[str, object] = field(default_factory=dict)
+
+    event_type: ClassVar[str]
+    aggregate_type: ClassVar[str]
