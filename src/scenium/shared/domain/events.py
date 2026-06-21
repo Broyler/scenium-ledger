@@ -1,8 +1,8 @@
 # shared/domain/events.py
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any
 
 from ulid import ULID
 
@@ -22,6 +22,4 @@ class DomainEvent:
     aggregate_type: str
     aggregate_id: ULID
     event_type: str
-    payload: dict[str, Any] = field(default_factory=dict)
-    status: EventStatus = EventStatus.PENDING
-    # created_at - infra/app?
+    payload: Mapping[str, object] = field(default_factory=dict)
