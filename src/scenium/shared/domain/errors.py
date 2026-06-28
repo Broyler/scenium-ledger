@@ -3,3 +3,7 @@
 
 class DomainError(Exception):
     """Базовый класс ошибки доменного уровня."""
+
+
+class InvalidRevisionVersionError(DomainError):
+    """Ошибка, неверная версия ревизии объекта."""
