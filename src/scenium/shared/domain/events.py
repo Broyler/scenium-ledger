@@ -8,7 +8,7 @@ from typing import ClassVar
 from ulid import ULID
 
 
-class EventStatus(Enum):
+class OutboxStatus(Enum):
     """Объект типов статуса outbox события."""
 
     PENDING = "PENDING"
