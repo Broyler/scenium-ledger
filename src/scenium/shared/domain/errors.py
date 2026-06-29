@@ -7,3 +7,7 @@ class DomainError(Exception):
 
 class InvalidRevisionVersionError(DomainError):
     """Ошибка, неверная версия ревизии объекта."""
+
+
+class NegativeMoneyError(DomainError):
+    """Ошибка, отрицательная сумма денег."""
