@@ -2,9 +2,13 @@
 from dataclasses import dataclass
 
 from scenium.shared.domain.errors import (
+    InvalidCurrencyCodeFormatError,
+    InvalidCurrencyMinorPlacesError,
     InvalidRevisionVersionError,
     NegativeMoneyError,
 )
+
+ISO_4217_CHAR_COUNT = 3
 
 
 @dataclass(frozen=True, slots=True)
@@ -28,6 +32,18 @@ class Currency:
 
     code: str
     minor_places: int
+
+    def __post_init__(self) -> None:
+        if self.minor_places < 0:
+            raise InvalidCurrencyMinorPlacesError
+
+        code = self.code.strip()
+        if (
+            not code
+            or not code.isupper()
+            or not len(code) == ISO_4217_CHAR_COUNT
+        ):
+            raise InvalidCurrencyCodeFormatError
 
 
 @dataclass(frozen=True, slots=True)

@@ -11,3 +11,14 @@ class InvalidRevisionVersionError(DomainError):
 
 class NegativeMoneyError(DomainError):
     """Ошибка, отрицательная сумма денег."""
+
+
+class InvalidCurrencyMinorPlacesError(DomainError):
+    """Ошибка, число минорных знаков валюты должно быть >= 0."""
+
+
+class InvalidCurrencyCodeFormatError(DomainError):
+    """Ошибка, неверный формат кода денежной валюты.
+
+    Должно быть в формате ISO-4217, три заглавные символа.
+    """
