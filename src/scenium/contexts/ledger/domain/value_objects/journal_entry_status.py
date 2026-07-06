@@ -7,4 +7,3 @@ class JournalEntryStatus(Enum):
     """Статус записи в ledger-журнале."""
 
     POSTED = "POSTED"
-    REVERSED = "REVERSED"

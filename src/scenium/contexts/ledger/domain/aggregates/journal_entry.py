@@ -1,6 +1,5 @@
 # contexts/ledger/domain/aggregates/journal_entry.py
 
-from collections.abc import Generator
 from datetime import datetime
 from typing import Self
 
@@ -12,12 +11,16 @@ from scenium.contexts.ledger.domain.dto import (
 from scenium.contexts.ledger.domain.entities import LedgerLine
 from scenium.contexts.ledger.domain.errors import (
     JournalEntryCurrencyMismatchError,
+    JournalEntryDatetimeNotTzAwareError,
     JournalEntryLinesTooFewError,
     JournalEntryMissingCreditError,
     JournalEntryMissingDebitError,
+    JournalEntryPostedBeforeOccurredError,
+    JournalEntryReversalOfReversalError,
     JournalEntryReversalSelfReferenceError,
     JournalEntryUnbalancedError,
     LedgerEntryLineIdsNotUniqueError,
+    LedgerReversalLineIdsCountMismatchError,
 )
 from scenium.contexts.ledger.domain.events import (
     JournalEntryPosted,
@@ -26,6 +29,7 @@ from scenium.contexts.ledger.domain.events import (
 from scenium.contexts.ledger.domain.primitives import (
     JournalEntryId,
     LedgerIdempotencyKey,
+    LedgerLineId,
 )
 from scenium.contexts.ledger.domain.value_objects import (
     JournalEntryStatus,
@@ -33,6 +37,7 @@ from scenium.contexts.ledger.domain.value_objects import (
     LedgerSourceRef,
 )
 from scenium.shared.domain.events import DomainEvent
+from scenium.shared.domain.helpers import is_tz_aware
 
 JOURNAL_ENTRY_MIN_LINES = 2
 
@@ -89,20 +94,26 @@ class JournalEntry:
         posted_at: datetime,
         source_ref: LedgerSourceRef,
         description: str | None,
-        line_ids_generator: Generator,
+        line_ids: tuple[LedgerLineId, ...],
     ) -> Self:
         """Сторнирование (реверс) записи плажета в журнале."""
+        if len(line_ids) != len(original.lines):
+            raise LedgerReversalLineIdsCountMismatchError
+
+        if original.reversal_of_entry_id is not None:
+            raise JournalEntryReversalOfReversalError
+
         entry = cls.__new__(cls)
         reversed_lines = tuple(
             LedgerLine(
-                line_id=next(line_ids_generator),
+                line_id=line_ids[idx],
                 account_ref=line.account_ref,
                 direction=LedgerDirection.switch(line.direction),
                 amount=line.amount,
                 dimensions=line.dimensions,
                 memo=line.memo,
             )
-            for line in original.lines
+            for idx, line in enumerate(original.lines)
         )
         entry._init_state(  # noqa: SLF001
             RehydrateJournalEntryData(
@@ -113,9 +124,9 @@ class JournalEntry:
                 posted_at=posted_at,
                 description=description,
                 lines=reversed_lines,
-                status=JournalEntryStatus.REVERSED,
+                status=JournalEntryStatus.POSTED,
                 reversal_of_entry_id=original.entry_id,
-            ).to_rehydrate_data(),
+            ),
         )
         entry._record_event(  # noqa: SLF001
             JournalEntryReversed(
@@ -175,6 +186,19 @@ class JournalEntry:
         if self._reversal_of_entry_id == self._entry_id:
             raise JournalEntryReversalSelfReferenceError
 
+    def _check_basic_invariants(self) -> None:
+        if not is_tz_aware(self._occurred_at) or not is_tz_aware(
+            self._posted_at,
+        ):
+            raise JournalEntryDatetimeNotTzAwareError
+
+        if isinstance(self._description, str):
+            description_normalized = self._description.strip()
+            if not description_normalized:
+                self._description = None
+            else:
+                self._description = description_normalized
+
     def to_projection(self) -> JournalEntryProjection:
         """Преобразует запись в журнале в проекцию."""
         return JournalEntryProjection(
@@ -203,7 +227,13 @@ class JournalEntry:
         self._status = data.status
         self._reversal_of_entry_id = data.reversal_of_entry_id
         self._events = []
+        self._check_basic_invariants()
         self._check_invariants()
+        self._check_dt_order_invariant()
+
+    def _check_dt_order_invariant(self) -> None:
+        if self._posted_at < self._occurred_at:
+            raise JournalEntryPostedBeforeOccurredError
 
     @property
     def entry_id(self) -> JournalEntryId:

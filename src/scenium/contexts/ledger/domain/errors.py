@@ -35,8 +35,16 @@ class LedgerLineAmountNotPositiveError(DomainError):
     """
 
 
+class JournalEntryReversalOfReversalError(DomainError):
+    """Ошибка, нельзя сторнировать уже сторнированную проводку."""
+
+
 class LedgerLineAccountCurrencyMismatchError(DomainError):
     """Ошибка, валюта строчки записи и счета не совпадают."""
+
+
+class LedgerReversalLineIdsCountMismatchError(DomainError):
+    """Ошибка, количество id строчек сторнируемой проводки не совпадает."""
 
 
 class LedgerAccountOwnerRequiredError(DomainError):
@@ -55,14 +63,6 @@ class LedgerSourceRefInvalidError(DomainError):
     """Ошибка, ссылка на источник записи неверная."""
 
 
-class LedgerIdempotencyKeyInvalidError(DomainError):
-    """Ошибка, неверный ключ идемпотентности в записи."""
-
-
-class JournalEntryPostedImmutableError(DomainError):
-    """Ошибка, записи в журнале неизменяемые."""
-
-
 class JournalEntryReversalTargetRequiredError(DomainError):
     """Ошибка, для обратной записи журнала требуется цель."""
 
@@ -77,3 +77,7 @@ class LedgerRefEmptyError(DomainError):
 
 class LedgerEntryLineIdsNotUniqueError(DomainError):
     """Ошибка, id строчек в записи журнала не уникальны."""
+
+
+class JournalEntryPostedBeforeOccurredError(DomainError):
+    """Ошибка, строчка проводки не может быть создана раньше проведения."""

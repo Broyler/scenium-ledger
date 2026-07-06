@@ -28,6 +28,12 @@ class LedgerAccountRef:
         if self.requires_owner(self.account_code) and self.owner_ref is None:
             raise LedgerAccountOwnerRequiredError
 
+        if (
+            not self.requires_owner(self.account_code)
+            and self.owner_ref is not None
+        ):
+            raise LedgerAccountOwnerNotAllowedError
+
         if self.owner_type not in self.allowed_owner_types(self.account_code):
             raise LedgerAccountOwnerNotAllowedError
 
