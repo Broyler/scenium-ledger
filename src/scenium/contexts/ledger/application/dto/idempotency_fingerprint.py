@@ -56,6 +56,7 @@ class LineFingerprint:
             "direction": str(self.direction.value),
             "amount_minor": self.amount_minor,
             "dimensions": {
+                "event_ref": dimension_value(self.dimensions.event_ref),
                 "order_ref": dimension_value(self.dimensions.order_ref),
                 "organizer_ref": dimension_value(
                     self.dimensions.organizer_ref,
