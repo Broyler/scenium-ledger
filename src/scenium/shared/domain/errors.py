@@ -22,3 +22,7 @@ class InvalidCurrencyCodeFormatError(DomainError):
 
     Должно быть в формате ISO-4217, три заглавные символа.
     """
+
+
+class InvalidSHA256FingerprintError(DomainError):
+    """Ошибка, неверный формат SHA256 хеша в отпечатке платежа."""

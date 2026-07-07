@@ -1,10 +1,12 @@
 # shared/domain/value_objects.py
 from dataclasses import dataclass
 
+from scenium.shared.domain.constants import SHA_256_LEN
 from scenium.shared.domain.errors import (
     InvalidCurrencyCodeFormatError,
     InvalidCurrencyMinorPlacesError,
     InvalidRevisionVersionError,
+    InvalidSHA256FingerprintError,
     NegativeMoneyError,
 )
 
@@ -56,3 +58,16 @@ class Money:
     def __post_init__(self) -> None:
         if self.amount_minor < 0:
             raise NegativeMoneyError
+
+
+@dataclass(frozen=True, slots=True)
+class SHA256Fingerprint:
+    """Отпечаток хэша SHA-256."""
+
+    value: str
+
+    def __post_init__(self) -> None:
+        if len(self.value) != SHA_256_LEN or not all(
+            char in "0123456789abcdef" for char in self.value
+        ):
+            raise InvalidSHA256FingerprintError
