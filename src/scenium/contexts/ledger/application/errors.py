@@ -24,13 +24,12 @@ class LedgerEntryNotFoundError(ApplicationError):
 
 
 @dataclass(frozen=True, slots=True)
-class LedgerEntryAlreadyReversedError(ApplicationError):
-    """Ошибка, запись уже была сторнирована ранее."""
-
-    entry_id: JournalEntryId
-    reversed_entry_id: JournalEntryId
+class LedgerUnsafeNegativeBalanceError(ApplicationError):
+    """Ошибка, отрицательные балансы в счетах, где это небезопасно."""
 
 
 @dataclass(frozen=True, slots=True)
-class LedgerUnsafeNegativeBalanceError(ApplicationError):
-    """Ошибка, отрицательные балансы в счетах, где это небезопасно."""
+class LedgerReverseEntryAlreadyExistsError(ApplicationError):
+    """Ошибка, запись в журнале уже была сторнирована."""
+
+    original_entry_id: JournalEntryId

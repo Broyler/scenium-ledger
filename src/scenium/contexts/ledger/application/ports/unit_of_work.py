@@ -22,7 +22,9 @@ class LedgerUnitOfWork(Protocol):
         exc_type: type[BaseException] | None,
         exc: BaseException | None,
         tb: TracebackType | None,
-    ) -> None: ...
+    ) -> None:
+        """Если выход без commit, реализация обязана .rollback()."""
+        ...
 
     async def commit(self) -> None:
         """Метод для сохранения изменений."""

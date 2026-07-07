@@ -98,7 +98,7 @@ class PostJournalEntryUseCase:
             )
             if existing:
                 if fingerprint.hash() == existing.fingerprint:
-                    await self._uow.rollback()
+                    # UoW реализация обязана rollback on no-commit
                     return existing.entry.to_projection()
                 raise LedgerEntryIdempotencyConflictError(
                     idempotency_key=command.idempotency_key,

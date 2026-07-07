@@ -60,7 +60,7 @@ class FakeLedgerUnitOfWork(LedgerUnitOfWork):
         exc: BaseException | None,
         tb: TracebackType | None,
     ) -> None:
-        if exc_type is not None and not self.committed:
+        if not self.committed and not self.rolled_back:
             await self.rollback()
         self.entered = False
 
