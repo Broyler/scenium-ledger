@@ -37,15 +37,16 @@ class LedgerAccountRef:
         if self.owner_type not in self.allowed_owner_types(self.account_code):
             raise LedgerAccountOwnerNotAllowedError
 
-    def requires_owner(self, account_code: LedgerAccountCode) -> bool:
+    @staticmethod
+    def requires_owner(account_code: LedgerAccountCode) -> bool:
         """Возвращает True, если код владельца счета требует владельца."""
         return account_code in (
             LedgerAccountCode.ORGANIZER_ADVANCE_RECEIVABLE,
             LedgerAccountCode.ORGANIZER_CLEARED_PAYABLE,
         )
 
+    @staticmethod
     def allowed_owner_types(
-        self,
         account_code: LedgerAccountCode,
     ) -> frozenset[AccountOwnerType]:
         """Возвращает frozenset список разрешенных типов владельцев счета."""

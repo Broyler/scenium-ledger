@@ -69,3 +69,9 @@ class JournalEntryRepository(Protocol):
     async def exists_reversal_for(self, entry_id: JournalEntryId) -> bool:
         """Возвращает True, если есть сторнированная запись для entry_id."""
         ...
+
+    async def get_reversal_entry_id(
+        self,
+        original_entry_id: JournalEntryId,
+    ) -> JournalEntryId | None:
+        """Возвращает id сторнированной записи по оригиналу, или None."""
