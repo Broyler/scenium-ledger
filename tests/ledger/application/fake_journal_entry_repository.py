@@ -98,6 +98,15 @@ class FakeJournalEntryRepository(JournalEntryRepository):
             for entry in self.entries.values()
         )
 
+    async def get_reversal_entry_id(
+        self,
+        original_entry_id: JournalEntryId,
+    ) -> JournalEntryId | None:
+        for entry in self.entries.values():
+            if entry.reversal_of_entry_id == original_entry_id:
+                return entry.entry_id
+        return None
+
     def clone(self, entry: JournalEntry) -> JournalEntry:
         projection = entry.to_projection()
         return JournalEntry.rehydrate(
