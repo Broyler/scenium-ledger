@@ -1,5 +1,6 @@
 # shared/domain/value_objects.py
 from dataclasses import dataclass
+from enum import Enum
 
 from scenium.shared.domain.constants import SHA_256_LEN
 from scenium.shared.domain.errors import (
@@ -7,6 +8,7 @@ from scenium.shared.domain.errors import (
     InvalidCurrencyMinorPlacesError,
     InvalidRevisionVersionError,
     InvalidSHA256FingerprintError,
+    MoneyCurrencyMismatchError,
     NegativeMoneyError,
 )
 
@@ -59,6 +61,15 @@ class Money:
         if self.amount_minor < 0:
             raise NegativeMoneyError
 
+    def __add__(self, other: "Money") -> "Money":
+        if self.currency != other.currency:
+            raise MoneyCurrencyMismatchError
+
+        return Money(
+            currency=self.currency,
+            amount_minor=self.amount_minor + other.amount_minor,
+        )
+
 
 @dataclass(frozen=True, slots=True)
 class SHA256Fingerprint:
@@ -71,3 +82,10 @@ class SHA256Fingerprint:
             char in "0123456789abcdef" for char in self.value
         ):
             raise InvalidSHA256FingerprintError
+
+
+class PaymentMethod(Enum):
+    """Метод оплаты. СБП или обычный PSP по карте."""
+
+    SBP = "SBP"
+    CARD = "CARD"

@@ -26,3 +26,7 @@ class InvalidCurrencyCodeFormatError(DomainError):
 
 class InvalidSHA256FingerprintError(DomainError):
     """Ошибка, неверный формат SHA256 хеша в отпечатке платежа."""
+
+
+class MoneyCurrencyMismatchError(DomainError):
+    """Ошибка, нельзя сложить деньги с разными валютами."""

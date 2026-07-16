@@ -199,6 +199,10 @@ class JournalEntry:
             else:
                 self._description = description_normalized
 
+    def _check_dt_order_invariant(self) -> None:
+        if self._posted_at < self._occurred_at:
+            raise JournalEntryPostedBeforeOccurredError
+
     def to_projection(self) -> JournalEntryProjection:
         """Преобразует запись в журнале в проекцию."""
         return JournalEntryProjection(
@@ -230,10 +234,6 @@ class JournalEntry:
         self._check_basic_invariants()
         self._check_invariants()
         self._check_dt_order_invariant()
-
-    def _check_dt_order_invariant(self) -> None:
-        if self._posted_at < self._occurred_at:
-            raise JournalEntryPostedBeforeOccurredError
 
     @property
     def entry_id(self) -> JournalEntryId:
