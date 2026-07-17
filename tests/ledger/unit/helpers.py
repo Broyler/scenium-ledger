@@ -61,6 +61,7 @@ DEBIT_POSITIVE_CODES = frozenset(
         LedgerAccountCode.ORGANIZER_ADVANCE_RECEIVABLE,
         LedgerAccountCode.PSP_ACQUIRING_EXPENSE,
         LedgerAccountCode.PSP_REFUND_EXPENSE,
+        LedgerAccountCode.PLATFORM_PROMO_EXPENSE,
         LedgerAccountCode.TAX_EXPENSE_B2C,
         LedgerAccountCode.TAX_EXPENSE_B2B,
         LedgerAccountCode.OWNER_DRAWINGS,

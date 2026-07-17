@@ -146,6 +146,7 @@ def test_organizer_accounts_accept_only_organizer_owner_type(
         LedgerAccountCode.ORGANIZER_AGENCY_FEE_REVENUE,
         LedgerAccountCode.PSP_ACQUIRING_EXPENSE,
         LedgerAccountCode.PSP_REFUND_EXPENSE,
+        LedgerAccountCode.PLATFORM_PROMO_EXPENSE,
         LedgerAccountCode.TAX_EXPENSE_B2C,
         LedgerAccountCode.TAX_EXPENSE_B2B,
         LedgerAccountCode.RETAINED_EARNINGS,
