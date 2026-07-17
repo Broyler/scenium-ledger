@@ -62,6 +62,7 @@ class LineFingerprint:
                     self.dimensions.organizer_ref,
                 ),
                 "payment_ref": dimension_value(self.dimensions.payment_ref),
+                "payout_ref": dimension_value(self.dimensions.payout_ref),
                 "refund_ref": dimension_value(self.dimensions.refund_ref),
                 "session_ref": dimension_value(self.dimensions.session_ref),
             },

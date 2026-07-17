@@ -43,6 +43,7 @@ class LedgerAccountRef:
         return account_code in (
             LedgerAccountCode.ORGANIZER_ADVANCE_RECEIVABLE,
             LedgerAccountCode.ORGANIZER_CLEARED_PAYABLE,
+            LedgerAccountCode.ORGANIZER_PAYOUT_PENDING_PAYABLE,
         )
 
     @staticmethod
@@ -53,6 +54,7 @@ class LedgerAccountRef:
         if account_code in (
             LedgerAccountCode.ORGANIZER_ADVANCE_RECEIVABLE,
             LedgerAccountCode.ORGANIZER_CLEARED_PAYABLE,
+            LedgerAccountCode.ORGANIZER_PAYOUT_PENDING_PAYABLE,
         ):
             return frozenset((AccountOwnerType.ORGANIZER,))
 

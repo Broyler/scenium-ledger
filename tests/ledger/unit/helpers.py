@@ -127,6 +127,7 @@ def account_ref(
     if code in (
         LedgerAccountCode.ORGANIZER_ADVANCE_RECEIVABLE,
         LedgerAccountCode.ORGANIZER_CLEARED_PAYABLE,
+        LedgerAccountCode.ORGANIZER_PAYOUT_PENDING_PAYABLE,
     ):
         return LedgerAccountRef(
             account_code=code,

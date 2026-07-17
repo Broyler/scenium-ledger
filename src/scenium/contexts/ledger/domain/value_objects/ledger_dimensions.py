@@ -15,3 +15,4 @@ class LedgerDimensions:
     order_ref: LedgerDimensionRef | None = None
     payment_ref: LedgerDimensionRef | None = None
     refund_ref: LedgerDimensionRef | None = None
+    payout_ref: LedgerDimensionRef | None = None
