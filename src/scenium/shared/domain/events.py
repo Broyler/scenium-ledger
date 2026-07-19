@@ -25,3 +25,4 @@ class DomainEvent:
 
     event_type: ClassVar[str]
     aggregate_type: ClassVar[str]
+    schema_version: ClassVar[int] = 1
