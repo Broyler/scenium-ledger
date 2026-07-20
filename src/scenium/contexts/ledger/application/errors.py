@@ -63,3 +63,11 @@ class LedgerPortReturnedWrongDataError(ApplicationError):
     got_currency: Currency
     requested_account_ref: LedgerAccountRef
     got_account_ref: LedgerAccountRef
+
+
+class LedgerPersistenceConflictError(ApplicationError):
+    """Ledger entry нарушает append-only uniqueness contract."""
+
+
+class LedgerPersistenceCorruptedError(ApplicationError):
+    """Persisted Ledger entry не проходит domain-валидацию."""

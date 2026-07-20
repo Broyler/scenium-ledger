@@ -25,8 +25,8 @@ class FakeLedgerUnitOfWork(LedgerUnitOfWork):
         entries: FakeJournalEntryRepository | None = None,
         outbox: FakeEventOutbox | None = None,
     ) -> None:
-        self.entries = entries or FakeJournalEntryRepository()
-        self.outbox = outbox or FakeEventOutbox()
+        self._entries = entries or FakeJournalEntryRepository()
+        self._outbox = outbox or FakeEventOutbox()
         self.committed = False
         self.rolled_back = False
         self.entered = False
@@ -40,6 +40,16 @@ class FakeLedgerUnitOfWork(LedgerUnitOfWork):
             SHA256Fingerprint,
         ] = {}
         self._add_count_snapshot = 0
+
+    @property
+    def entries(self) -> FakeJournalEntryRepository:
+        """Возвращает fake repository текущего UoW."""
+        return self._entries
+
+    @property
+    def outbox(self) -> FakeEventOutbox:
+        """Возвращает fake outbox текущего UoW."""
+        return self._outbox
 
     async def __aenter__(self) -> Self:
         self.entered = True

@@ -1,0 +1,42 @@
+# contexts/ledger/application/balance_semantics.py
+
+from scenium.contexts.ledger.domain.value_objects import (
+    LedgerAccountCode,
+    LedgerDirection,
+)
+
+DEBIT_POSITIVE_ACCOUNT_CODES = frozenset(
+    {
+        LedgerAccountCode.CASH_REFUND_RESERVE,
+        LedgerAccountCode.CASH_PLATFORM_AVAILABLE,
+        LedgerAccountCode.CASH_ADVANCE_COMMITTED,
+        LedgerAccountCode.CASH_TAX_RESERVE_B2C,
+        LedgerAccountCode.CASH_TAX_RESERVE_B2B_PENDING,
+        LedgerAccountCode.CASH_TAX_RESERVE_B2B_FINAL,
+        LedgerAccountCode.CASH_PSP_REFUND_FEE_RESERVE,
+        LedgerAccountCode.CASH_ORGANIZER_PAYOUT_READY,
+        LedgerAccountCode.CASH_ORGANIZER_PAYOUT_COMMITTED,
+        LedgerAccountCode.CASH_PLATFORM_WITHDRAWABLE,
+        LedgerAccountCode.ORGANIZER_ADVANCE_RECEIVABLE,
+        LedgerAccountCode.PSP_ACQUIRING_EXPENSE,
+        LedgerAccountCode.PSP_REFUND_EXPENSE,
+        LedgerAccountCode.PAYOUT_PROVIDER_FEE_EXPENSE,
+        LedgerAccountCode.PLATFORM_PROMO_EXPENSE,
+        LedgerAccountCode.TAX_EXPENSE_B2C,
+        LedgerAccountCode.TAX_EXPENSE_B2B,
+        LedgerAccountCode.OWNER_DRAWINGS,
+    }
+)
+
+
+def signed_balance_amount_minor(
+    account_code: LedgerAccountCode,
+    direction: LedgerDirection,
+    amount_minor: int,
+) -> int:
+    """Возвращает signed вклад line по normal balance account code."""
+    debit_positive = account_code in DEBIT_POSITIVE_ACCOUNT_CODES
+    positive = direction == (
+        LedgerDirection.DEBIT if debit_positive else LedgerDirection.CREDIT
+    )
+    return amount_minor if positive else -amount_minor

@@ -12,8 +12,15 @@ from scenium.shared.domain.events import DomainEvent
 class LedgerUnitOfWork(Protocol):
     """Unit of work для ledger."""
 
-    entries: JournalEntryRepository
-    outbox: EventOutbox
+    @property
+    def entries(self) -> JournalEntryRepository:
+        """Возвращает repository записей текущего scope."""
+        ...
+
+    @property
+    def outbox(self) -> EventOutbox:
+        """Возвращает transactional outbox текущего scope."""
+        ...
 
     async def __aenter__(self) -> Self: ...
 
