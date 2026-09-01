@@ -89,3 +89,10 @@ class PaymentMethod(Enum):
 
     SBP = "SBP"
     CARD = "CARD"
+
+
+class TicketCodeFormat(Enum):
+    """Зафиксированное представление admission credential на билете."""
+
+    QR = "QR"
+    CODE_128 = "CODE_128"
