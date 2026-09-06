@@ -5,7 +5,7 @@ from scenium.contexts.ledger.domain.value_objects import (
     LedgerDirection,
 )
 
-DEBIT_POSITIVE_ACCOUNT_CODES = frozenset(
+CASH_ACCOUNT_CODES = frozenset(
     {
         LedgerAccountCode.CASH_REFUND_RESERVE,
         LedgerAccountCode.CASH_PLATFORM_AVAILABLE,
@@ -17,6 +17,12 @@ DEBIT_POSITIVE_ACCOUNT_CODES = frozenset(
         LedgerAccountCode.CASH_ORGANIZER_PAYOUT_READY,
         LedgerAccountCode.CASH_ORGANIZER_PAYOUT_COMMITTED,
         LedgerAccountCode.CASH_PLATFORM_WITHDRAWABLE,
+    }
+)
+
+DEBIT_POSITIVE_ACCOUNT_CODES = frozenset(
+    {
+        *CASH_ACCOUNT_CODES,
         LedgerAccountCode.ORGANIZER_ADVANCE_RECEIVABLE,
         LedgerAccountCode.PSP_ACQUIRING_EXPENSE,
         LedgerAccountCode.PSP_REFUND_EXPENSE,
