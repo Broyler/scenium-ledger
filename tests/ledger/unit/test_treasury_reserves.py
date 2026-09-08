@@ -73,3 +73,19 @@ def test_other_committed_reserves_and_negative_balances() -> None:
         == expected
     )
     assert protected_treasury_minor({}) == 0
+
+
+def test_order_operating_capital_is_not_available_for_owner_withdrawal() -> (
+    None
+):
+    expected = 1605
+    assert (
+        protected_treasury_minor(
+            {
+                Code.CASH_PLATFORM_OPERATING_RESERVE: 605,
+                Code.REFUNDABLE_PRINCIPAL_LIABILITY: 1000,
+                Code.CASH_PLATFORM_WITHDRAWABLE: 9000,
+            }
+        )
+        == expected
+    )

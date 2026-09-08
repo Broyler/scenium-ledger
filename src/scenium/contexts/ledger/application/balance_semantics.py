@@ -17,6 +17,7 @@ CASH_ACCOUNT_CODES = frozenset(
         LedgerAccountCode.CASH_ORGANIZER_PAYOUT_READY,
         LedgerAccountCode.CASH_ORGANIZER_PAYOUT_COMMITTED,
         LedgerAccountCode.CASH_PLATFORM_WITHDRAWABLE,
+        LedgerAccountCode.CASH_PLATFORM_OPERATING_RESERVE,
     }
 )
 
