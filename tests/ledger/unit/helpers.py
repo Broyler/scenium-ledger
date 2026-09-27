@@ -52,6 +52,7 @@ DEBIT_POSITIVE_CODES = frozenset(
         LedgerAccountCode.CASH_REFUND_RESERVE,
         LedgerAccountCode.CASH_PLATFORM_AVAILABLE,
         LedgerAccountCode.CASH_ADVANCE_COMMITTED,
+        LedgerAccountCode.CASH_PRINCIPAL_ADVANCE_COMMITTED,
         LedgerAccountCode.CASH_TAX_RESERVE_B2C,
         LedgerAccountCode.CASH_TAX_RESERVE_B2B_PENDING,
         LedgerAccountCode.CASH_TAX_RESERVE_B2B_FINAL,
@@ -59,6 +60,7 @@ DEBIT_POSITIVE_CODES = frozenset(
         LedgerAccountCode.CASH_ORGANIZER_PAYOUT_READY,
         LedgerAccountCode.CASH_PLATFORM_WITHDRAWABLE,
         LedgerAccountCode.ORGANIZER_ADVANCE_RECEIVABLE,
+        LedgerAccountCode.ORGANIZER_PRINCIPAL_ADVANCE_RECEIVABLE,
         LedgerAccountCode.PSP_ACQUIRING_EXPENSE,
         LedgerAccountCode.PSP_REFUND_EXPENSE,
         LedgerAccountCode.PLATFORM_PROMO_EXPENSE,
@@ -126,6 +128,7 @@ def account_ref(
 ) -> LedgerAccountRef:
     if code in (
         LedgerAccountCode.ORGANIZER_ADVANCE_RECEIVABLE,
+        LedgerAccountCode.ORGANIZER_PRINCIPAL_ADVANCE_RECEIVABLE,
         LedgerAccountCode.ORGANIZER_CLEARED_PAYABLE,
         LedgerAccountCode.ORGANIZER_PAYOUT_PENDING_PAYABLE,
     ):

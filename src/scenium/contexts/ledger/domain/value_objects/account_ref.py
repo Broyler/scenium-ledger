@@ -42,6 +42,7 @@ class LedgerAccountRef:
         """Возвращает True, если код владельца счета требует владельца."""
         return account_code in (
             LedgerAccountCode.ORGANIZER_ADVANCE_RECEIVABLE,
+            LedgerAccountCode.ORGANIZER_PRINCIPAL_ADVANCE_RECEIVABLE,
             LedgerAccountCode.ORGANIZER_CLEARED_PAYABLE,
             LedgerAccountCode.ORGANIZER_PAYOUT_PENDING_PAYABLE,
         )
@@ -53,6 +54,7 @@ class LedgerAccountRef:
         """Возвращает frozenset список разрешенных типов владельцев счета."""
         if account_code in (
             LedgerAccountCode.ORGANIZER_ADVANCE_RECEIVABLE,
+            LedgerAccountCode.ORGANIZER_PRINCIPAL_ADVANCE_RECEIVABLE,
             LedgerAccountCode.ORGANIZER_CLEARED_PAYABLE,
             LedgerAccountCode.ORGANIZER_PAYOUT_PENDING_PAYABLE,
         ):

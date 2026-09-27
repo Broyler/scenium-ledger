@@ -10,6 +10,7 @@ CASH_ACCOUNT_CODES = frozenset(
         LedgerAccountCode.CASH_REFUND_RESERVE,
         LedgerAccountCode.CASH_PLATFORM_AVAILABLE,
         LedgerAccountCode.CASH_ADVANCE_COMMITTED,
+        LedgerAccountCode.CASH_PRINCIPAL_ADVANCE_COMMITTED,
         LedgerAccountCode.CASH_TAX_RESERVE_B2C,
         LedgerAccountCode.CASH_TAX_RESERVE_B2B_PENDING,
         LedgerAccountCode.CASH_TAX_RESERVE_B2B_FINAL,
@@ -25,6 +26,7 @@ DEBIT_POSITIVE_ACCOUNT_CODES = frozenset(
     {
         *CASH_ACCOUNT_CODES,
         LedgerAccountCode.ORGANIZER_ADVANCE_RECEIVABLE,
+        LedgerAccountCode.ORGANIZER_PRINCIPAL_ADVANCE_RECEIVABLE,
         LedgerAccountCode.PSP_ACQUIRING_EXPENSE,
         LedgerAccountCode.PSP_REFUND_EXPENSE,
         LedgerAccountCode.PAYOUT_PROVIDER_FEE_EXPENSE,
