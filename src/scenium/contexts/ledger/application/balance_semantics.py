@@ -9,6 +9,7 @@ CASH_ACCOUNT_CODES = frozenset(
     {
         LedgerAccountCode.CASH_REFUND_RESERVE,
         LedgerAccountCode.CASH_REFUND_COMMITTED,
+        LedgerAccountCode.CASH_REFUND_FEE_COMMITTED,
         LedgerAccountCode.CASH_PLATFORM_AVAILABLE,
         LedgerAccountCode.CASH_ADVANCE_COMMITTED,
         LedgerAccountCode.CASH_PRINCIPAL_ADVANCE_COMMITTED,
