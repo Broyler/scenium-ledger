@@ -8,6 +8,7 @@ from scenium.contexts.ledger.domain.value_objects import (
 CASH_ACCOUNT_CODES = frozenset(
     {
         LedgerAccountCode.CASH_REFUND_RESERVE,
+        LedgerAccountCode.CASH_REFUND_COMMITTED,
         LedgerAccountCode.CASH_PLATFORM_AVAILABLE,
         LedgerAccountCode.CASH_ADVANCE_COMMITTED,
         LedgerAccountCode.CASH_PRINCIPAL_ADVANCE_COMMITTED,
