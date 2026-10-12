@@ -85,10 +85,13 @@ class SHA256Fingerprint:
 
 
 class PaymentMethod(Enum):
-    """Метод оплаты. СБП или обычный PSP по карте."""
+    """Способ завершения checkout: PSP либо бесплатная выдача."""
 
     SBP = "SBP"
     CARD = "CARD"
+    FREE = "FREE"
+
+
 
 
 class TicketCodeFormat(Enum):
