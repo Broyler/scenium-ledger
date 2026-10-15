@@ -92,8 +92,6 @@ class PaymentMethod(Enum):
     FREE = "FREE"
 
 
-
-
 class TicketCodeFormat(Enum):
     """Зафиксированное представление admission credential на билете."""
 
