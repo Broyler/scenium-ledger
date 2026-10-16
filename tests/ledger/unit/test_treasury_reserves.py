@@ -89,3 +89,13 @@ def test_order_operating_capital_is_not_available_for_owner_withdrawal() -> (
         )
         == expected
     )
+
+
+def test_gateway_platform_promo_commitment_is_protected_before_sale() -> None:
+    committed_minor = 4_500
+    assert (
+        protected_treasury_minor(
+            {Code.CASH_PLATFORM_PROMO_COMMITTED: committed_minor}
+        )
+        == committed_minor
+    )
