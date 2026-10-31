@@ -13,6 +13,9 @@ PROTECTED_TREASURY_CODES = (
     LedgerAccountCode.CASH_TAX_RESERVE_B2B_FINAL,
     LedgerAccountCode.TAX_PAYABLE_B2C,
     LedgerAccountCode.TAX_PAYABLE_B2B,
+    LedgerAccountCode.CASH_TAX_ROUNDING_PENDING,
+    LedgerAccountCode.CASH_TAX_ROUNDING_FINAL,
+    LedgerAccountCode.TAX_ROUNDING_PAYABLE,
     LedgerAccountCode.CASH_ADVANCE_COMMITTED,
     LedgerAccountCode.CASH_PRINCIPAL_ADVANCE_COMMITTED,
     LedgerAccountCode.CASH_PSP_REFUND_FEE_RESERVE,
@@ -34,10 +37,15 @@ def protected_treasury_minor(balances: Mapping[LedgerAccountCode, int]) -> int:
         positive(LedgerAccountCode.CASH_TAX_RESERVE_B2B_FINAL),
         positive(LedgerAccountCode.TAX_PAYABLE_B2B),
     )
+    rounding = positive(LedgerAccountCode.CASH_TAX_ROUNDING_PENDING) + max(
+        positive(LedgerAccountCode.CASH_TAX_ROUNDING_FINAL),
+        positive(LedgerAccountCode.TAX_ROUNDING_PAYABLE),
+    )
     # Cash backing principal/payables is not an additional obligation.
     return (
         tax_b2c
         + tax_b2b
+        + rounding
         + sum(
             positive(code)
             for code in (

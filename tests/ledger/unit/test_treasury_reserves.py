@@ -89,3 +89,18 @@ def test_order_operating_capital_is_not_available_for_owner_withdrawal() -> (
         )
         == expected
     )
+
+
+def test_unfunded_rounding_liability_is_protected_from_owner_drawings() -> (
+    None
+):
+    balances = {
+        Code.CASH_TAX_RESERVE_B2B_FINAL: 180,
+        Code.TAX_PAYABLE_B2B: 180,
+        Code.TAX_ROUNDING_PAYABLE: 1,
+    }
+    assert protected_treasury_minor(balances) == 181  # noqa: PLR2004
+    balances[Code.CASH_TAX_ROUNDING_FINAL] = 1
+    assert protected_treasury_minor(balances) == 181  # noqa: PLR2004
+    balances[Code.CASH_TAX_ROUNDING_PENDING] = 2
+    assert protected_treasury_minor(balances) == 183  # noqa: PLR2004

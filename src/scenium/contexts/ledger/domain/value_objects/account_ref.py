@@ -63,6 +63,7 @@ class LedgerAccountRef:
         if account_code in (
             LedgerAccountCode.TAX_PAYABLE_B2C,
             LedgerAccountCode.TAX_PAYABLE_B2B,
+            LedgerAccountCode.TAX_ROUNDING_PAYABLE,
         ):
             return frozenset((AccountOwnerType.TAX_AUTHORITY,))
 
