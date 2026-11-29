@@ -6,6 +6,7 @@ from scenium.contexts.ledger.domain.value_objects import LedgerAccountCode
 
 PROTECTED_TREASURY_CODES = (
     LedgerAccountCode.REFUNDABLE_PRINCIPAL_LIABILITY,
+    LedgerAccountCode.ORGANIZER_PLATFORM_FUNDED_SALE_PAYABLE,
     LedgerAccountCode.ORGANIZER_CLEARED_PAYABLE,
     LedgerAccountCode.ORGANIZER_PAYOUT_PENDING_PAYABLE,
     LedgerAccountCode.CASH_TAX_RESERVE_B2C,
@@ -50,6 +51,7 @@ def protected_treasury_minor(balances: Mapping[LedgerAccountCode, int]) -> int:
             positive(code)
             for code in (
                 LedgerAccountCode.REFUNDABLE_PRINCIPAL_LIABILITY,
+                LedgerAccountCode.ORGANIZER_PLATFORM_FUNDED_SALE_PAYABLE,
                 LedgerAccountCode.ORGANIZER_CLEARED_PAYABLE,
                 LedgerAccountCode.ORGANIZER_PAYOUT_PENDING_PAYABLE,
                 LedgerAccountCode.CASH_ADVANCE_COMMITTED,
