@@ -135,6 +135,7 @@ def account_ref(
         LedgerAccountCode.ORGANIZER_ADVANCE_RECEIVABLE,
         LedgerAccountCode.ORGANIZER_PRINCIPAL_ADVANCE_RECEIVABLE,
         LedgerAccountCode.ORGANIZER_CLEARED_PAYABLE,
+        LedgerAccountCode.ORGANIZER_PLATFORM_FUNDED_SALE_PAYABLE,
         LedgerAccountCode.ORGANIZER_PAYOUT_PENDING_PAYABLE,
     ):
         return LedgerAccountRef(
