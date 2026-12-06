@@ -21,6 +21,7 @@ PROTECTED_TREASURY_CODES = (
     LedgerAccountCode.CASH_PRINCIPAL_ADVANCE_COMMITTED,
     LedgerAccountCode.CASH_PSP_REFUND_FEE_RESERVE,
     LedgerAccountCode.CASH_PLATFORM_OPERATING_RESERVE,
+    LedgerAccountCode.CASH_PLATFORM_PROMO_COMMITTED,
 )
 
 
@@ -58,6 +59,7 @@ def protected_treasury_minor(balances: Mapping[LedgerAccountCode, int]) -> int:
                 LedgerAccountCode.CASH_PRINCIPAL_ADVANCE_COMMITTED,
                 LedgerAccountCode.CASH_PSP_REFUND_FEE_RESERVE,
                 LedgerAccountCode.CASH_PLATFORM_OPERATING_RESERVE,
+                LedgerAccountCode.CASH_PLATFORM_PROMO_COMMITTED,
             )
         )
     )

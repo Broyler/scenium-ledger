@@ -104,3 +104,13 @@ def test_unfunded_rounding_liability_is_protected_from_owner_drawings() -> (
     assert protected_treasury_minor(balances) == 181  # noqa: PLR2004
     balances[Code.CASH_TAX_ROUNDING_PENDING] = 2
     assert protected_treasury_minor(balances) == 183  # noqa: PLR2004
+
+
+def test_gateway_platform_promo_commitment_is_protected_before_sale() -> None:
+    committed_minor = 4_500
+    assert (
+        protected_treasury_minor(
+            {Code.CASH_PLATFORM_PROMO_COMMITTED: committed_minor}
+        )
+        == committed_minor
+    )
