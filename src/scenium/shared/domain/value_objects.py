@@ -97,3 +97,4 @@ class TicketCodeFormat(Enum):
 
     QR = "QR"
     CODE_128 = "CODE_128"
+    QR_AND_CODE_128 = "QR_AND_CODE_128"
